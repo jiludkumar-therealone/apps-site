@@ -25,7 +25,7 @@ svg:not([fill]) { fill: none; stroke: currentColor; stroke-width: 1.85; stroke-l
 .skip { position: fixed; top: -100px; left: 18px; padding: 12px; z-index: 1; background: var(--panel); }
 .skip:focus { top: 12px; }
 .wrap { width: min(86%, 1224px); margin-inline: auto; }
-.bar, nav, .bar a, footer .bar div, .toolbar, .views, .title, .meta, .asset, .platform, .note {
+.bar, nav, .bar a, footer .bar div, .toolbar, .views, .title, .meta, .asset, .source, .platform, .note {
   display: flex;
   align-items: center;
 }
@@ -37,7 +37,7 @@ nav { font-size: 15px; font-weight: 500; gap: 36px; color: #d5d9da; }
 nav a { min-height: 40px; }
 .portfolio { gap: 9px; border: 1px solid #3b4043; border-radius: 99px; padding: 0 18px; }
 .portfolio svg, footer a:first-child svg { width: 15px; }
-nav a:hover, footer a:hover, .source:hover, .version:hover { color: var(--mint); }
+nav a:hover, footer a:hover, .version:hover { color: var(--mint); }
 .portfolio:hover { border-color: var(--mint); }
 
 .hero { position: relative; isolation: isolate; padding: 62px 0 56px; }
@@ -59,7 +59,7 @@ h2 { font-size: 26px; letter-spacing: -.038em; line-height: 1.25; font-weight: 6
 #gallery-title { display: flex; align-items: center; gap: 12px; }
 #count { background: #1d2022; font: 14px/25px var(--mono); color: #c0c6c9; padding: 0 9px; border-radius: 7px; }
 .views { gap: 2px; padding: 3px; background: #111315; border-radius: 10px; border: 1px solid var(--border); }
-.views button, dialog button, .source, .play { display: grid; place-items: center; }
+.views button, dialog button, .play { display: grid; place-items: center; }
 .views button { width: 38px; height: 31px; color: #939b9f; border-radius: 6px; }
 .views [aria-pressed=true] { background-color: #282d30; color: var(--mint); }
 .views button:hover, dialog button:hover { color: white; }
@@ -95,8 +95,6 @@ h2 { font-size: 26px; letter-spacing: -.038em; line-height: 1.25; font-weight: 6
 .fire { color: #ff9253; }
 .orbit { color: #b2b7ff; }
 h3 { font-size: clamp(20px,1.65vw,24px); line-height: 1.25; font-weight: 600; letter-spacing: -.038em; }
-.source { margin: -4px -6px -4px auto; color: #aeb4b7; width: 35px; height: 35px; flex: none; }
-.source svg { width: 21px; height: 21px; }
 .meta { font: 14px/1.4 var(--mono); color: #aab2b7; gap: 10px; margin-top: 11px; }
 .badge { color: #a8cdff; background: #6ca7ff22; padding: 2px 9px 3px; font: 600 12px/1.35 "Segoe UI", sans-serif; border-radius: 30px; }
 .release { color: var(--mint); background: #6aebbd1a; }
@@ -111,12 +109,18 @@ h3 { font-size: clamp(20px,1.65vw,24px); line-height: 1.25; font-weight: 600; le
 }
 .asset svg { width: 17px; height: 17px; stroke-width: 2; }
 .size { font: 12px var(--mono); color: #b3b9bd; }
-.asset:first-child, .asset:last-child:nth-child(even) { grid-column: 1/-1; }
+.asset:first-child, .asset:nth-child(even):has(+ .source), .source { grid-column: 1/-1; }
 .asset:first-child { font-size: 15px; min-height: 45px; background: var(--mint); border-color: transparent; color: #081914; }
 .asset:first-child .size { color: #1e5345; }
 .asset:hover { background: #272d2f; border-color: #565e60; }
 .asset:first-child:hover { background: #a8ffe4; border-color: transparent; }
 .asset:active { transform: scale(.98); }
+.source {
+  justify-content: center; gap: 8px; min-height: 44px; border-radius: 9px;
+  color: var(--mint); font-size: 14px; font-weight: 600;
+}
+.source svg { width: 21px; height: 21px; }
+.source:hover { background: #6aebbd1a; }
 .list { grid-template-columns: 1fr; }
 .list .card { display: grid; grid-template-columns: 30% 1fr 31%; align-items: center; gap: var(--pad); padding: 16px; }
 .list .preview { border-radius: 10px; }

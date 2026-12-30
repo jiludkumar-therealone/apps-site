@@ -124,11 +124,13 @@ function downloads(app, repo) {
       actions.append(button);
     }
   }
-  if (!actions.childElementCount) {
-    const button = link(repo, 'asset', 'View on GitHub');
-    button.prepend(icon('github'));
-    actions.append(button);
-  }
+  const source = link(repo, 'source', 'View on GitHub');
+  source.target = '_blank';
+  source.rel = 'noopener noreferrer';
+  source.title = 'View ' + app.name + ' on GitHub (opens in a new tab)';
+  source.setAttribute('aria-label', source.title);
+  source.prepend(icon('github'));
+  actions.append(source);
   return actions;
 }
 
@@ -143,11 +145,7 @@ function card(app) {
     symbol.classList.add(app.icon);
     line.append(symbol);
   }
-  const source = link(repo, 'source');
-  source.title = app.name + ' on GitHub';
-  source.setAttribute('aria-label', source.title);
-  source.append(icon('github'));
-  line.append(heading, source);
+  line.append(heading);
   body.append(line);
   const meta = element('div', 'meta');
   if (app.release) {
