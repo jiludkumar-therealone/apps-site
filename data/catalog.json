@@ -1,0 +1,32 @@
+{
+  "frosty-desktop": {
+    "name": "Frosty Desktop",
+    "category": "Screensaver",
+    "description": "Silver ice crystals form in window corners and spread across buttons, icons and the taskbar until your desktop freezes over.",
+    "image": "assets/media/frosty-frozen.webp",
+    "alt": "Translucent frost coating a window and the taskbar beneath it",
+    "clip": "assets/media/frosty.mp4",
+    "icon": "snow",
+    "order": 1
+  },
+  "fiery-desktop": {
+    "name": "Fiery Desktop",
+    "category": "Screensaver",
+    "description": "Wind fans flames across your desktop. Sparks fly and burnt flakes settle into ash to the sound of a crackling fire.",
+    "image": "assets/media/fiery-mid.webp",
+    "alt": "Orange flames spreading across the desktop with glowing embers and a pile of ash",
+    "clip": "assets/media/fiery.mp4",
+    "icon": "fire",
+    "order": 2
+  },
+  "starship-viewport": {
+    "name": "Starship Starfield",
+    "category": "Screensaver",
+    "description": "Fly through a 3D starfield with streaks of light at warp speed. Adjust your speed, star density and navigation HUD colours.",
+    "image": "assets/media/starship.webp",
+    "alt": "Streaks of starlight through a starship viewport with navigation data in the corner",
+    "clip": "assets/media/starship.mp4",
+    "icon": "orbit",
+    "order": 3
+  }
+}

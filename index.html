@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d0e">
+  <title>Apps — Windows apps &amp; screensavers by Jilu Kumar</title>
+  <meta name="description" content="Preview and download free, open-source Windows apps and screensavers by Jilu Kumar, including Frosty Desktop, Fiery Desktop and Starship Starfield.">
+  <link rel="canonical" href="https://apps.jiludkumar.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Apps — Windows apps &amp; screensavers by Jilu Kumar">
+  <meta property="og:description" content="Small apps. Big effects. Preview and download free, open-source apps and screensavers for Windows.">
+  <meta property="og:url" content="https://apps.jiludkumar.dev/">
+  <meta property="og:image" content="https://apps.jiludkumar.dev/assets/media/frosty-frozen.webp">
+  <meta property="og:image:alt" content="Silver ice spreading across a desktop">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.22.7-3.9-1.36-3.9-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.38.97.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.3 1.2-3.11-.12-.3-.52-1.48.11-3.08 0 0 .98-.32 3.2 1.18a11.2 11.2 0 0 1 5.82 0c2.22-1.5 3.2-1.18 3.2-1.18.63 1.6.23 2.78.11 3.08a4.5 4.5 0 0 1 1.2 3.11c0 4.46-2.72 5.44-5.3 5.73.41.36.78 1.07.78 2.15v3.17c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="snow" viewBox="0 0 24 24"><path d="M12 1v22M9 3l3 3 3-3M9 21l3-3 3 3M2.5 6.5l19 11m-19 0 19-11M3 10.2 6.8 9 6 5M18 19l-.8-4 3.8-1.2M6 19l.8-4L3 13.8M21 10.2 17.2 9 18 5"/></symbol>
+    <symbol id="fire" viewBox="0 0 24 24"><path d="M13 1c1 6-4 7-3 12-1.7-1-2.8-2.9-3-5-7.6 9.6.2 15 5 15 7 0 10.1-5.7 7.4-12.7C18 6.7 15.8 3.3 13 1Z" fill="currentColor" stroke="none"/><path d="M12 22c-4.7-1.4.2-5.3 1.5-8.5 3 4.2 2 7.2-1.5 8.5Z" stroke="none" fill="#151718"/></symbol>
+    <symbol id="orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.7"/><path d="M4.3 12.6c-2.3 2.2-3.6 4.2-3 5.2.9 1.6 6.5.3 13-3.4S23.9 7 22.8 5.6c-.6-.8-2.7-.6-5.6.4"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.8c0-1.5 1-2 2.3-1.3L20 10.7c1.1.7 1.1 1.9 0 2.6L8.3 20.5C7 21.3 6 20.6 6 19.2Z"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></symbol>
+  </svg>
+  <a class="skip" href="#apps">Skip to apps</a>
+  <header>
+    <div class="wrap bar">
+      <a href="./" class="brand"><img src="favicon.svg" width="31" height="31" alt="">Apps</a>
+      <nav aria-label="Main">
+        <a href="#apps">Apps</a>
+        <a href="#install">Install guide</a>
+        <a class="portfolio" href="https://jiludkumar.dev">Portfolio <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="intro">
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <p class="platform"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M0 0h7.4v7.4H0zm8.6 0H16v7.4H8.6zM0 8.6h7.4V16H0zm8.6 0H16V16H8.6z"/></svg>For Windows</p>
+        <h1 id="intro">Small apps. <em>Big effects.</em></h1>
+        <p>A collection of free, open-source apps and screensavers for Windows.</p>
+      </div>
+    </section>
+    <section id="apps" class="wrap" aria-labelledby="gallery-title">
+      <div class="toolbar">
+        <h2 id="gallery-title">All apps <span id="count"></span></h2>
+        <div class="views" role="group" aria-label="App layout">
+          <button type="button" data-view="grid" aria-pressed="true" aria-label="Grid view" title="Grid view"><svg aria-hidden="true"><use href="#grid"/></svg></button>
+          <button type="button" data-view="list" aria-pressed="false" aria-label="List view" title="List view"><svg aria-hidden="true"><use href="#list"/></svg></button>
+        </div>
+      </div>
+      <div id="gallery" class="gallery"></div>
+      <p id="status" role="status" hidden></p>
+      <noscript>Enable JavaScript to browse downloads or <a href="https://github.com/jiludkumar-therealone">view the repositories on GitHub</a>.</noscript>
+    </section>
+    <section id="install" class="wrap" aria-labelledby="guide">
+      <h2 id="guide">How to install a screensaver</h2>
+      <ol>
+        <li><h3>Download</h3><p>Choose the <code>.scr</code> file for your screensaver, or download the ZIP and extract it first.</p></li>
+        <li><h3>Install</h3><p>Right-click the <code>.scr</code> file and choose <strong>Install</strong>. You can also copy it to <code>C:\Windows\System32</code>.</p></li>
+        <li><h3>Select</h3><p>Open <strong>Screen Saver Settings</strong> in Windows, select your screensaver and click <strong>Apply</strong>.</p></li>
+      </ol>
+      <div class="note">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.3"/></svg>
+        <p>Windows SmartScreen may warn about unsigned apps. Only if you trust the download, choose <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap bar">
+      <p>Free and open source, MIT</p>
+      <div><a href="https://jiludkumar.dev">jiludkumar.dev <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a href="https://github.com/jiludkumar-therealone"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a></div>
+    </div>
+  </footer>
+  <dialog aria-labelledby="preview-title">
+    <div class="bar">
+      <h2 id="preview-title"></h2>
+      <form method="dialog"><button aria-label="Close preview" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button></form>
+    </div>
+    <video controls playsinline muted loop></video>
+  </dialog>
+</body>
+</html>

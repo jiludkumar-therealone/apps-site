@@ -1,0 +1,11 @@
+node_modules/
+assets/originals/
+preview/
+.check/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+*-site-prompt.txt
+*-site-report.txt
+launch-*-site.ps1
