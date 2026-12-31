@@ -96,6 +96,7 @@ h2 { font-size: 26px; letter-spacing: -.038em; line-height: 1.25; font-weight: 6
 .snow { color: #96d6ff; }
 .fire { color: #ff9253; }
 .rain { color: #7cc9ff; }
+.dust { color: #e2b887; }
 .orbit { color: #b2b7ff; }
 h3 { font-size: clamp(20px,1.65vw,24px); line-height: 1.25; font-weight: 600; letter-spacing: -.038em; }
 .meta { font: 14px/1.4 var(--mono); color: #aab2b7; gap: 10px; margin-top: 11px; }

@@ -29,6 +29,16 @@
     "icon": "rain",
     "order": 3
   },
+  "vanish-desktop": {
+    "name": "Vanish Desktop",
+    "category": "Screensaver",
+    "description": "Your desktop dries into cracked earthy ash and blows away on curling wind, with falling fragments and an optional luminous Temporal Ripple reform.",
+    "image": "assets/media/vanish-mid.webp",
+    "alt": "Luminous emerald-gold ripple ring restoring a desktop surrounded by swirling golden dust",
+    "clip": "assets/media/vanish.mp4",
+    "icon": "dust",
+    "order": 4
+  },
   "starship-viewport": {
     "name": "Starship Starfield",
     "category": "Screensaver",
@@ -37,6 +47,6 @@
     "alt": "Streaks of starlight through a starship viewport with navigation data in the corner",
     "clip": "assets/media/starship.mp4",
     "icon": "orbit",
-    "order": 4
+    "order": 5
   }
 }
