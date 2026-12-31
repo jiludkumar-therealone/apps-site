@@ -9,7 +9,7 @@ const dialog = document.querySelector('dialog');
 const player = dialog.querySelector('video');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const formats = { scr: 'Screensaver (.scr)', exe: 'App (.exe)', zip: 'ZIP' };
-const icons = ['snow', 'fire', 'rain', 'dust', 'orbit'];
+const icons = ['snow', 'fire', 'rain', 'dust', 'wind', 'orbit'];
 
 function element(tag, className, text) {
   const node = document.createElement(tag);

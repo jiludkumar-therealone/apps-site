@@ -1,4 +1,4 @@
-{
+﻿{
   "frosty-desktop": {
     "name": "Frosty Desktop",
     "category": "Screensaver",
@@ -39,6 +39,16 @@
     "icon": "dust",
     "order": 4
   },
+  "windy-desktop": {
+    "name": "Windy Desktop",
+    "category": "Screensaver",
+    "description": "Localized gusts sway windows like heavy billboards and blow words away before a slate-grey tornado or horizontal gale sweeps the desktop into an Eye of the Storm.",
+    "image": "assets/media/windy-mid.webp",
+    "alt": "Heavy windows, titlebars and loose words blown sideways across a stormy slate-grey sky",
+    "clip": "assets/media/windy.mp4",
+    "icon": "wind",
+    "order": 5
+  },
   "starship-viewport": {
     "name": "Starship Starfield",
     "category": "Screensaver",
@@ -47,6 +57,6 @@
     "alt": "Streaks of starlight through a starship viewport with navigation data in the corner",
     "clip": "assets/media/starship.mp4",
     "icon": "orbit",
-    "order": 5
+    "order": 6
   }
 }

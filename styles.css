@@ -97,6 +97,7 @@ h2 { font-size: 26px; letter-spacing: -.038em; line-height: 1.25; font-weight: 6
 .fire { color: #ff9253; }
 .rain { color: #7cc9ff; }
 .dust { color: #e2b887; }
+.wind { color: #a8c4d8; }
 .orbit { color: #b2b7ff; }
 h3 { font-size: clamp(20px,1.65vw,24px); line-height: 1.25; font-weight: 600; letter-spacing: -.038em; }
 .meta { font: 14px/1.4 var(--mono); color: #aab2b7; gap: 10px; margin-top: 11px; }
@@ -147,8 +148,8 @@ strong { color: #dfe3e5; font-weight: 600; }
 .note svg { width: 18px; height: 18px; }
 footer { border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
 footer .bar { min-height: 92px; gap: 12px; }
-footer .bar div { gap: 26px; }
-footer a { gap: 7px; }
+footer .bar div { flex-wrap: wrap; justify-content: center; gap: 4px 26px; }
+footer a { min-height: 44px; gap: 7px; }
 dialog { max-width: min(94vw, 1050px); width: 100%; border: 1px solid var(--border); padding: 0; background: var(--panel); border-radius: 16px; }
 dialog::backdrop { background: #030507dc; }
 dialog .bar { padding: 10px 12px 10px 20px; }
@@ -194,6 +195,9 @@ html:has(dialog[open]) { overflow: hidden; }
   .note { align-items: start; padding: 14px; }
   .note svg { margin-top: 3px; }
   footer .bar { flex-direction: column-reverse; justify-content: center; padding: 26px 0; }
+}
+@media (max-width: 480px) {
+  footer a:first-child { flex-basis: 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
