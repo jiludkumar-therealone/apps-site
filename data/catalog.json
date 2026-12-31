@@ -19,6 +19,16 @@
     "icon": "fire",
     "order": 2
   },
+  "rainy-desktop": {
+    "name": "Rainy Desktop",
+    "category": "Screensaver",
+    "description": "Rain falls and bounces off UI edges while refractive water rises from the bottom. Includes optional Storm Mode with floating taskbar icons and subtle lightning flashes.",
+    "image": "assets/media/rainy-mid.webp",
+    "alt": "Rain bouncing off window edges with rising refractive water, splashes and floating taskbar icons",
+    "clip": "assets/media/rainy.mp4",
+    "icon": "rain",
+    "order": 3
+  },
   "starship-viewport": {
     "name": "Starship Starfield",
     "category": "Screensaver",
@@ -27,6 +37,6 @@
     "alt": "Streaks of starlight through a starship viewport with navigation data in the corner",
     "clip": "assets/media/starship.mp4",
     "icon": "orbit",
-    "order": 3
+    "order": 4
   }
 }

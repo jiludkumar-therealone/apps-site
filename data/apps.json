@@ -52,6 +52,32 @@
     }
   },
   {
+    "name": "rainy-desktop",
+    "release": {
+      "name": "Rainy Desktop v0.2.0-beta",
+      "tag_name": "v0.2.0-beta",
+      "published_at": "2026-12-31T09:53:15Z",
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "RainyDesktop-v0.2.0-beta-win-x64.zip",
+          "size": 229272,
+          "browser_download_url": "https://github.com/jiludkumar-therealone/rainy-desktop/releases/download/v0.2.0-beta/RainyDesktop-v0.2.0-beta-win-x64.zip"
+        },
+        {
+          "name": "RainyDesktop.exe",
+          "size": 284160,
+          "browser_download_url": "https://github.com/jiludkumar-therealone/rainy-desktop/releases/download/v0.2.0-beta/RainyDesktop.exe"
+        },
+        {
+          "name": "RainyDesktop.scr",
+          "size": 284160,
+          "browser_download_url": "https://github.com/jiludkumar-therealone/rainy-desktop/releases/download/v0.2.0-beta/RainyDesktop.scr"
+        }
+      ]
+    }
+  },
+  {
     "name": "starship-viewport",
     "release": {
       "name": "Public Release",

@@ -42,6 +42,7 @@ nav a:hover, footer a:hover, .version:hover { color: var(--mint); }
 
 .hero { position: relative; isolation: isolate; padding: 62px 0 56px; }
 #wave {
+  pointer-events: none;
   position: absolute; z-index: -1;
   top: 0; right: 0; height: 114%; width: min(65%, 1120px);
   mask-image: linear-gradient(to right, transparent 1%, #0002 24%, #000 53%),
@@ -63,7 +64,8 @@ h2 { font-size: 26px; letter-spacing: -.038em; line-height: 1.25; font-weight: 6
 .views button { width: 38px; height: 31px; color: #939b9f; border-radius: 6px; }
 .views [aria-pressed=true] { background-color: #282d30; color: var(--mint); }
 .views button:hover, dialog button:hover { color: white; }
-.gallery, ol { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; }
+.gallery, ol { display: grid; gap: 24px; }
+.gallery:not(.list) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .card {
   --pad: clamp(18px, 1.65vw, 24px);
   background: var(--panel); border: 1px solid var(--border); border-radius: 17px;
@@ -93,6 +95,7 @@ h2 { font-size: 26px; letter-spacing: -.038em; line-height: 1.25; font-weight: 6
 .title > svg { width: 25px; height: 25px; }
 .snow { color: #96d6ff; }
 .fire { color: #ff9253; }
+.rain { color: #7cc9ff; }
 .orbit { color: #b2b7ff; }
 h3 { font-size: clamp(20px,1.65vw,24px); line-height: 1.25; font-weight: 600; letter-spacing: -.038em; }
 .meta { font: 14px/1.4 var(--mono); color: #aab2b7; gap: 10px; margin-top: 11px; }
@@ -129,7 +132,7 @@ h3 { font-size: clamp(20px,1.65vw,24px); line-height: 1.25; font-weight: 600; le
 .list .downloads { margin: 0; padding: 0; }
 #status a, noscript a { text-decoration: underline; }
 #install { margin-block: 78px; border-top: 1px solid var(--border); padding-top: 56px; }
-ol { margin: 32px 0; list-style: none; padding: 0; counter-reset: step; }
+ol { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 32px 0; list-style: none; padding: 0; counter-reset: step; }
 li { position: relative; padding-left: 48px; counter-increment: step; }
 li::before {
   content: '0' counter(step); color: var(--mint); background: #15241f;
@@ -159,7 +162,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .hero { padding-block: 56px; }
 }
 @media (max-width: 1000px) {
-  .gallery:not(.list) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .list .card { grid-template-columns: 40% 1fr; }
   .list .preview { grid-row: span 2; align-self: stretch; aspect-ratio: auto; }
   .list .body, .list .downloads { grid-column: 2; }
