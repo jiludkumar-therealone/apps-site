@@ -1,4 +1,4 @@
-import { json, loadApps, owner } from './releases.js';
+import { json, loadApps, owner } from './releases.js?v=2';
 import './wave.js';
 
 const gallery = document.querySelector('#gallery');
@@ -88,8 +88,10 @@ function preview(app) {
   frame.addEventListener('click', () => {
     stopPreview(video);
     dialog.querySelector('h2').textContent = app.name + ' preview';
-    player.src = app.clip;
     player.poster = app.image || '';
+    player.preload = 'auto';
+    player.src = app.clip;
+    player.load();
     dialog.showModal();
     player.play().catch(() => {}); // Native controls remain available.
   });
@@ -190,7 +192,7 @@ function render(rows) {
   status.hidden = true;
 }
 
-loadApps(render).catch(() => {
+loadApps(render, catalog).catch(() => {
   status.hidden = false;
   status.textContent = 'Downloads unavailable. ';
   status.append(link('https://github.com/' + owner, '', 'Browse on GitHub'));

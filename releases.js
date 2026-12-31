@@ -3,15 +3,21 @@ const cacheKey = 'apps:releases:v1';
 const lifetime = 30 * 60 * 1000;
 
 export async function json(url) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(10000) });
+  const options = { signal: AbortSignal.timeout(10000) };
+  if (url.startsWith('data/')) {
+    url += '?v=2';
+    options.cache = 'no-store';
+  }
+  const response = await fetch(url, options);
   if (!response.ok) throw new Error('HTTP ' + response.status);
   return response.json();
 }
 
-function cached() {
+function cached(catalog) {
   try {
     const value = JSON.parse(localStorage.getItem(cacheKey));
     if (value?.apps?.length && Array.isArray(value.apps) &&
+        Object.keys(catalog).every(repo => value.apps.some(app => app?.name === repo)) &&
         value.apps.every(app => typeof app?.name === 'string' &&
           (!app.release || Array.isArray(app.release.assets)))) return value;
   } catch {
@@ -56,8 +62,8 @@ async function discover() {
   return Promise.all(repos.map(latest));
 }
 
-export async function loadApps(render) {
-  const cache = cached();
+export async function loadApps(render, catalog) {
+  const cache = cached(catalog);
   const initial = cache?.apps ?? await json('data/apps.json').catch(() => null);
   if (initial) render(initial);
   const age = Date.now() - cache?.time;
