@@ -34,7 +34,11 @@ header { border-bottom: 1px solid #ffffff14; }
 header .bar { min-height: 80px; }
 .brand { font-size: 25px; font-weight: 650; letter-spacing: -.05em; gap: 11px; }
 nav { font-size: 15px; font-weight: 500; gap: 36px; color: #d5d9da; }
-nav a { min-height: 40px; }
+header a { min-width: 40px; min-height: 40px; justify-content: center; white-space: nowrap; }
+.social { display: flex; }
+.social a { border-radius: 50%; }
+.social a:hover { background: #85f3d012; }
+.social svg { width: 19px; height: 19px; }
 .portfolio { gap: 9px; border: 1px solid #3b4043; border-radius: 99px; padding: 0 18px; }
 .portfolio svg, footer a:first-child svg { width: 15px; }
 nav a:hover, footer a:hover, .version:hover { color: var(--mint); }
@@ -197,7 +201,16 @@ html:has(dialog[open]) { overflow: hidden; }
   footer .bar { flex-direction: column-reverse; justify-content: center; padding: 26px 0; }
 }
 @media (max-width: 480px) {
+  header .bar { width: calc(100% - 16px); }
+  nav { gap: 12px; }
+  .brand span { display: none; }
+  .social svg { width: 17px; height: 17px; }
   footer a:first-child { flex-basis: 100%; justify-content: center; }
+}
+@media (max-width: 380px) {
+  header .bar { width: 100%; }
+  nav { gap: 6px; }
+  .portfolio svg { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
