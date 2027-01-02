@@ -106,25 +106,45 @@
   {
     "name": "windy-desktop",
     "release": {
-      "name": "Windy Desktop v0.2.0-beta",
-      "tag_name": "v0.2.0-beta",
-      "published_at": "2026-12-31T16:54:25Z",
+      "name": "Windy Desktop v0.4.0-beta",
+      "tag_name": "v0.4.0-beta",
+      "published_at": "2027-01-02T09:18:10Z",
       "prerelease": false,
       "assets": [
         {
-          "name": "WindyDesktop-v0.2.0-beta-win-x64.zip",
-          "size": 239722,
-          "browser_download_url": "https://github.com/jiludkumar-therealone/windy-desktop/releases/download/v0.2.0-beta/WindyDesktop-v0.2.0-beta-win-x64.zip"
+          "name": "SHA256SUMS.txt",
+          "size": 519,
+          "browser_download_url": "https://github.com/jiludkumar-therealone/windy-desktop/releases/download/v0.4.0-beta/SHA256SUMS.txt"
+        },
+        {
+          "name": "v5-opening-funnel.mp4",
+          "size": 2343745,
+          "browser_download_url": "https://github.com/jiludkumar-therealone/windy-desktop/releases/download/v0.4.0-beta/v5-opening-funnel.mp4"
+        },
+        {
+          "name": "v5-opening.mp4",
+          "size": 2448832,
+          "browser_download_url": "https://github.com/jiludkumar-therealone/windy-desktop/releases/download/v0.4.0-beta/v5-opening.mp4"
+        },
+        {
+          "name": "v5-tornado.mp4",
+          "size": 5764388,
+          "browser_download_url": "https://github.com/jiludkumar-therealone/windy-desktop/releases/download/v0.4.0-beta/v5-tornado.mp4"
+        },
+        {
+          "name": "WindyDesktop-v0.4.0-beta-win-x64.zip",
+          "size": 251506,
+          "browser_download_url": "https://github.com/jiludkumar-therealone/windy-desktop/releases/download/v0.4.0-beta/WindyDesktop-v0.4.0-beta-win-x64.zip"
         },
         {
           "name": "WindyDesktop.exe",
-          "size": 296960,
-          "browser_download_url": "https://github.com/jiludkumar-therealone/windy-desktop/releases/download/v0.2.0-beta/WindyDesktop.exe"
+          "size": 310272,
+          "browser_download_url": "https://github.com/jiludkumar-therealone/windy-desktop/releases/download/v0.4.0-beta/WindyDesktop.exe"
         },
         {
           "name": "WindyDesktop.scr",
-          "size": 296960,
-          "browser_download_url": "https://github.com/jiludkumar-therealone/windy-desktop/releases/download/v0.2.0-beta/WindyDesktop.scr"
+          "size": 310272,
+          "browser_download_url": "https://github.com/jiludkumar-therealone/windy-desktop/releases/download/v0.4.0-beta/WindyDesktop.scr"
         }
       ]
     }
