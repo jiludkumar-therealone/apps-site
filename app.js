@@ -9,7 +9,7 @@ const dialog = document.querySelector('dialog');
 const player = dialog.querySelector('video');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const formats = { scr: 'Screensaver (.scr)', exe: 'App (.exe)', zip: 'ZIP' };
-const icons = ['snow', 'fire', 'rain', 'dust', 'wind', 'orbit'];
+const icons = ['download', 'snow', 'fire', 'rain', 'dust', 'wind', 'orbit'];
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -167,7 +167,17 @@ function card(app) {
 }
 
 const catalog = await json('data/catalog.json').catch(() => ({}));
+
+const installerRepo = 'https://github.com/' + owner + '/jdk-apps-installer';
+function updateInstallerButton(rows) {
+  const app = rows.find(row => row.name === 'jdk-apps-installer');
+  const asset = app?.release?.assets?.find(a => a.name === 'JilusApps.exe');
+  if (asset && asset.browser_download_url.startsWith(installerRepo + '/releases/download/'))
+    document.querySelector('#installer-download').href = asset.browser_download_url;
+}
+
 function render(rows) {
+  updateInstallerButton(rows);
   const apps = rows.map(({ name, description, release }) => ({
     repo: name, name, description, release, ...catalog[name]
   })).sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) ||

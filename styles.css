@@ -222,3 +222,20 @@ html:has(dialog[open]) { overflow: hidden; }
   :root { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+.hero:has(+ .installer-wrap) { padding-bottom: 32px; }
+.installer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 32px; align-items: center; padding: 28px; background: var(--panel); border: 1px solid #85f3d066; border-radius: 18px; position: relative; }
+.installer-wrap { margin-bottom: 44px; }
+.installer-copy h2 { font-size: clamp(25px, 3vw, 34px); margin: 8px 0 12px; }
+.installer-copy .platform { color: var(--mint); font: 12px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .1em; }
+.installer-copy > p:not(.platform) { color: var(--muted); }
+.installer-button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; margin: 22px 0 14px; padding: 16px 24px; border-radius: 999px; background: var(--mint); color: #080c0d; font-size: 17px; font-weight: 650; line-height: 1.25; text-align: center; }
+.installer-button:hover { background: #a8f8df; }
+.installer-button svg { width: 22px; height: 22px; flex: none; }
+.installer-copy .installer-meta { font-size: 13px; line-height: 1.55; margin-top: 6px; }
+.installer-meta a { text-decoration: underline; text-underline-offset: 3px; }
+.installer-image { display: block; width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid var(--border); }
+@media (max-width: 760px) {
+ .installer { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 20px; }
+ .installer-button { display: flex; width: 100%; padding-inline: 14px; font-size: 15px; }
+}

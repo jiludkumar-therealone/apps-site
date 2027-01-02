@@ -58,5 +58,14 @@
     "clip": "assets/media/starship.mp4",
     "icon": "orbit",
     "order": 6
+  },
+  "jdk-apps-installer": {
+    "name": "Jilu's Apps",
+    "category": "Installer",
+    "description": "Install, update and remove Jilu Kumar's Windows apps and screensavers with one click. Includes animated guides to each screensaver's settings.",
+    "image": "assets/media/jilus-apps.webp",
+    "alt": "Jilu's Apps window showing screensavers with Install buttons",
+    "icon": "download",
+    "order": 0
   }
 }
