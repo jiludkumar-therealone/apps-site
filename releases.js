@@ -55,7 +55,7 @@ async function discover() {
     const rows = await api('users/' + owner + '/repos?per_page=100&type=owner' +
       (page > 1 ? '&page=' + page : ''));
     repos.push(...rows.filter(repo => repo.topics?.includes('jdk-apps') &&
-      !repo.fork && !repo.archived && !repo.private && repo.name !== 'apps-site'));
+      !repo.fork && !repo.archived && !repo.private && repo.name !== 'apps-site' && repo.name !== 'jdk-apps-installer'));
     if (rows.length < 100) break;
   }
   if (!repos.length) throw new Error('Empty collection');

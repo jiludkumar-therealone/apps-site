@@ -1,4 +1,4 @@
-import { json, loadApps, owner } from './releases.js?v=2';
+import { json, loadApps, owner } from './releases.js?v=3';
 import './wave.js';
 
 const gallery = document.querySelector('#gallery');
@@ -178,7 +178,7 @@ function updateInstallerButton(rows) {
 
 function render(rows) {
   updateInstallerButton(rows);
-  const apps = rows.map(({ name, description, release }) => ({
+  const apps = rows.filter(row => row.name !== 'jdk-apps-installer').map(({ name, description, release }) => ({
     repo: name, name, description, release, ...catalog[name]
   })).sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) ||
     a.name.localeCompare(b.name));
