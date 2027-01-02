@@ -239,3 +239,9 @@ html:has(dialog[open]) { overflow: hidden; }
  .installer { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 20px; }
  .installer-button { display: flex; width: 100%; padding-inline: 14px; font-size: 15px; }
 }
+.download-total { display: flex; width: fit-content; align-items: center; gap: 9px; margin-top: 22px; padding: 7px 14px; border: 1px solid var(--border); border-radius: 999px; background: #141719cc; color: #d5d9da; font: 14px/1.4 var(--mono); }
+.download-total[hidden], .download-count[hidden] { display: none; }
+.download-total svg { width: 16px; height: 16px; color: var(--mint); }
+.download-count { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.download-count svg { width: 14px; height: 14px; }
+.meta { flex-wrap: wrap; }

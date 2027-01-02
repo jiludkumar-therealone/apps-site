@@ -31,16 +31,45 @@ async function api(path) {
   return rows;
 }
 
+async function allReleases(name) {
+  const releases = [];
+  for (let page = 1; ; page++) {
+    const rows = await api('repos/' + owner + '/' + name + '/releases?per_page=100' +
+      (page > 1 ? '&page=' + page : ''));
+    releases.push(...rows);
+    if (rows.length < 100) return releases;
+  }
+}
+
+function validCount(value) {
+  return Number.isSafeInteger(value) && value >= 0;
+}
+
+function countDownloads(releases) {
+  let total = 0;
+  for (const release of releases) {
+    if (release.draft) continue;
+    if (!Array.isArray(release.assets)) return null;
+    for (const asset of release.assets) {
+      if (/\.(mp4|txt)$/i.test(asset.name)) continue;
+      if (!validCount(asset.download_count)) return null;
+      total += asset.download_count;
+    }
+  }
+  return total;
+}
+
 async function latest({ name, description }) {
-  const releases = await api('repos/' + owner + '/' + name + '/releases?per_page=20');
+  const releases = await allReleases(name);
   const release = releases.filter(row => !row.draft)
     .sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at) ||
       Number(a.prerelease) - Number(b.prerelease))[0];
 
-  if (!release) return { name, description, release: null };
+  const downloads = countDownloads(releases);
+  if (!release) return { name, description, release: null, downloads };
   const { name: title, tag_name, published_at, prerelease, assets } = release;
   return {
-    name, description,
+    name, description, downloads,
     release: {
       name: title, tag_name, published_at, prerelease,
       assets: assets.map(({ name, size, browser_download_url }) =>
@@ -62,25 +91,43 @@ async function discover() {
   return Promise.all(repos.map(latest));
 }
 
-export async function loadApps(render, catalog) {
+function downloadStats(apps, installer) {
+  const counts = Object.fromEntries(apps.map(app => [
+    app.name, validCount(app.downloads) ? app.downloads : null
+  ]));
+  const values = [...Object.values(counts), installer];
+  return {
+    counts,
+    total: values.every(validCount) ? values.reduce((sum, value) => sum + value, 0) : null
+  };
+}
+
+export async function loadApps(render, catalog, onDownloads = () => {}) {
   const cache = cached(catalog);
   const initial = cache?.apps ?? await json('data/apps.json').catch(() => null);
   if (initial) render(initial);
   const age = Date.now() - cache?.time;
-  if (age >= 0 && age < lifetime) return;
+  if (age >= 0 && age < lifetime && cache?.downloads) {
+    onDownloads(cache.downloads);
+    return;
+  }
 
-  let apps;
+  let apps, downloads;
   try {
+    const installer = allReleases('jilus-apps-releases').then(countDownloads).catch(() => null);
     apps = await discover();
+    downloads = downloadStats(apps, await installer);
   } catch {
+    onDownloads(null);
     // Keep the last complete set if discovery or any release request failed.
     if (!initial) throw new Error('No app data available');
     return;
   }
+  onDownloads(downloads);
   try {
-    localStorage.setItem(cacheKey, JSON.stringify({ apps, time: Date.now() }));
+    localStorage.setItem(cacheKey, JSON.stringify({ apps, time: Date.now(), downloads }));
   } catch {
-    // Live data is still usable without storage.
+    // Live data is still available for this page.
   }
   render(apps);
 }

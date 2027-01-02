@@ -12,7 +12,8 @@ Hover over a preview for muted playback, or activate it to open a larger player 
 
 - `app.js` reads `data/catalog.json` for local presentation details. It shows the last complete result from localStorage or the bundled snapshot in `data/apps.json` while checking for updates.
 - `releases.js` reuses a successful result for 30 minutes. On the next page load after expiry, it fetches [public owner repositories](https://api.github.com/users/jiludkumar-therealone/repos?per_page=100&type=owner) in pages of 100 and selects those with the `jdk-apps` topic. It excludes forks, archived repositories, private repositories and this site.
-- For each match, the browser fetches up to 20 releases and picks the most recently published non-draft, including pre-releases. A stable release wins a timestamp tie. Alpha and Beta labels come from the tag or release title, followed by the pre-release flag. The version links to release notes.
+- For each match, the browser fetches all releases and picks the most recently published non-draft, including pre-releases. A stable release wins a timestamp tie. Alpha and Beta labels come from the tag or release title, followed by the pre-release flag. The version links to release notes.
+- Download counts use the same release data, plus the releases of jilus-apps-releases, across all published versions. They exclude .mp4 and .txt files and are cached with the release data for 30 minutes. If counts are unavailable, they are hidden.
 - Downloads point to the release assets on GitHub. File sizes come from the asset metadata. A repository without supported assets links to its source instead.
 - If GitHub times out, rate-limits the browser or fails during a refresh, the previous complete set stays on screen. Without a cache, the bundled three-app snapshot stays visible. The site and its media must still be reachable. Downloading a binary requires GitHub access.
 

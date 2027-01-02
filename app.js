@@ -1,4 +1,4 @@
-import { json, loadApps, owner } from './releases.js?v=4';
+import { json, loadApps, owner } from './releases.js?v=5';
 import './wave.js';
 
 const gallery = document.querySelector('#gallery');
@@ -159,11 +159,34 @@ function card(app) {
   } else {
     meta.append(element('span', '', 'No releases yet'));
   }
+  const downloadCount = element('span', 'download-count');
+  downloadCount.title = 'App downloads across all releases';
+  downloadCount.hidden = true;
+  downloadCount.append(icon('download'), element('span'));
+  meta.append(downloadCount);
   body.append(meta);
   if (app.tagline) body.append(element('strong', 'tagline', app.tagline));
   body.append(element('p', '', app.description || app.category || 'Open-source Windows app.'));
   article.append(preview(app), body, downloads(app, repo));
   return article;
+}
+
+let downloadStats = null;
+const numberFormat = new Intl.NumberFormat('en');
+
+function syncDownloadStats() {
+  const set = (node, value) => {
+    const available = Number.isSafeInteger(value) && value >= 0;
+    node.hidden = !available;
+    node.querySelector('span').textContent = available
+      ? numberFormat.format(value) + (value === 1 ? ' download' : ' downloads') : '';
+  };
+  set(document.querySelector('#download-total'), downloadStats?.total);
+  for (const article of gallery.children) {
+    const counts = downloadStats?.counts;
+    set(article.querySelector('.download-count'),
+      counts && Object.hasOwn(counts, article.dataset.repo) ? counts[article.dataset.repo] : null);
+  }
 }
 
 const catalog = await json('data/catalog.json').catch(() => ({}));
@@ -199,10 +222,14 @@ function render(rows) {
   });
   existing.forEach(node => node.remove());
   document.querySelector('#count').textContent = apps.length;
+  syncDownloadStats();
   status.hidden = true;
 }
 
-loadApps(render, catalog).catch(() => {
+loadApps(render, catalog, stats => {
+  downloadStats = stats;
+  syncDownloadStats();
+}).catch(() => {
   status.hidden = false;
   status.textContent = 'Downloads unavailable. ';
   status.append(link('https://github.com/' + owner, '', 'Browse on GitHub'));
