@@ -1,4 +1,4 @@
-import { json, loadApps, owner } from './releases.js?v=3';
+import { json, loadApps, owner } from './releases.js?v=4';
 import './wave.js';
 
 const gallery = document.querySelector('#gallery');
@@ -168,9 +168,9 @@ function card(app) {
 
 const catalog = await json('data/catalog.json').catch(() => ({}));
 
-const installerRepo = 'https://github.com/' + owner + '/jdk-apps-installer';
+const installerRepo = 'https://github.com/' + owner + '/jilus-apps-releases';
 function updateInstallerButton(rows) {
-  const app = rows.find(row => row.name === 'jdk-apps-installer');
+  const app = rows.find(row => row.name === 'jilus-apps-releases' || row.name === 'jdk-apps-installer');
   const asset = app?.release?.assets?.find(a => a.name === 'JilusApps.exe');
   if (asset && asset.browser_download_url.startsWith(installerRepo + '/releases/download/'))
     document.querySelector('#installer-download').href = asset.browser_download_url;
@@ -178,7 +178,7 @@ function updateInstallerButton(rows) {
 
 function render(rows) {
   updateInstallerButton(rows);
-  const apps = rows.filter(row => row.name !== 'jdk-apps-installer').map(({ name, description, release }) => ({
+  const apps = rows.filter(row => row.name !== 'jdk-apps-installer' && row.name !== 'jilus-apps-releases').map(({ name, description, release }) => ({
     repo: name, name, description, release, ...catalog[name]
   })).sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) ||
     a.name.localeCompare(b.name));
